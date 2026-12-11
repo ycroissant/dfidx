@@ -351,17 +351,17 @@ dfidx <- function(data, idx = NULL, drop.index = TRUE, as.factor = NULL, pkg = N
         if (length(.as.factor) == 1) .as.factor <- rep(.as.factor, 2)
     }
     # coerce the indexes as factors if necessary
-    is.wholenumber <- function(x, tol = .Machine$double.eps ^ 0.5)  abs(x - round(x)) < tol
     data[posid1] <- lapply(data[posid1],
                            function(z){
                                if (.as.factor[1] & ! is.factor(z)) z <- as.factor(z)  # as.factor[1]
                                if (! .as.factor[1] &  is.factor(z)){
                                    z <- as.character(z)
                                    znum <- as.numeric(z)
-                                   if (! any(is.na(znum))){
+                                   # Numeric conversion must preserve distinct indexes.
+                                   if (all(is.finite(znum)) && length(unique(znum)) == length(unique(z))){
                                        z <- znum
-                                       zint <- is.wholenumber(z)
-                                       if (all(zint)) z <- as.integer(z)
+                                       if (all(z == trunc(z) & abs(z) <= .Machine$integer.max))
+                                           z <- as.integer(z)
                                    }
                                }
                                z

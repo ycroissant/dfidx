@@ -1,3 +1,8 @@
+# dfidx (development version)
+
+* `dfidx()` keeps factor index labels distinct when numeric coercion would
+  merge them, for example `"1.1"` and `"1.10"` (#4).
+
 # dfidx 0.1-3
 
 * `dfidx.print_n` is an option to choose the number of lines to print
